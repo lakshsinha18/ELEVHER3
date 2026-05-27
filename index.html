@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ELEVHER AI — Rebuilding Careers. Restoring Confidence.</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ░░░ LOGIN PAGE OVERLAY ░░░ -->
+<div id="loginPage" class="login-overlay">
+  <div class="login-bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+  <div class="login-container">
+    <div class="login-brand">
+      <div class="login-logo">ELEVHER <span>AI</span></div>
+      <p>Your AI-Powered Career Comeback Platform</p>
+    </div>
+    <div class="login-card glass-card">
+      <div class="login-tabs">
+        <button class="login-tab active" id="tabSignIn" onclick="switchTab('signin')">Sign In</button>
+        <button class="login-tab" id="tabSignUp" onclick="switchTab('signup')">Sign Up</button>
+      </div>
+
+      <!-- Sign In Form -->
+      <div class="login-form" id="formSignin">
+        <h2>Welcome Back</h2>
+        <p class="login-sub">Continue your comeback journey</p>
+        <div class="login-field">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@example.com" class="login-input" />
+        </div>
+        <div class="login-field">
+          <label>Password</label>
+          <input type="password" placeholder="Enter your password" class="login-input" />
+        </div>
+        <div class="login-options">
+          <label class="check-label"><input type="checkbox" /> Remember me</label>
+          <a href="#" class="forgot-link">Forgot password?</a>
+        </div>
+        <button class="btn-primary w-full" onclick="doLogin()">Sign In →</button>
+        <div class="login-divider"><span>or continue with</span></div>
+        <div class="social-login">
+          <button class="social-btn"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg> Google</button>
+          <button class="social-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="#0077B5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg> LinkedIn</button>
+        </div>
+      </div>
+
+      <!-- Sign Up Form -->
+      <div class="login-form" id="formSignup" style="display:none">
+        <h2>Create Account</h2>
+        <p class="login-sub">Start your comeback today — it's free</p>
+        <div class="login-row2">
+          <div class="login-field">
+            <label>First Name</label>
+            <input type="text" placeholder="Priya" class="login-input" />
+          </div>
+          <div class="login-field">
+            <label>Last Name</label>
+            <input type="text" placeholder="Sharma" class="login-input" />
+          </div>
+        </div>
+        <div class="login-field">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@example.com" class="login-input" />
+        </div>
+        <div class="login-field">
+          <label>Password</label>
+          <input type="password" placeholder="Create a strong password" class="login-input" />
+        </div>
+        <div class="login-field">
+          <label>Career Break Duration</label>
+          <select class="login-input login-select">
+            <option value="">Select duration...</option>
+            <option>Less than 1 year</option>
+            <option>1–2 years</option>
+            <option>2–5 years</option>
+            <option>5+ years</option>
+          </select>
+        </div>
+        <button class="btn-primary w-full" onclick="doLogin()">Create Account →</button>
+        <p class="login-terms">By signing up you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a></p>
+      </div>
+    </div>
+    <button class="login-skip" onclick="skipLogin()">Explore without account →</button>
+  </div>
+</div>
+
+<!-- ░░░ LOADING SCREEN ░░░ -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">ELEVHER <span>AI</span></div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+    <p class="loader-text">Powering your comeback...</p>
+  </div>
+</div>
+
+<!-- ░░░ INTERNSHIP BANNER ░░░ -->
+<div class="internship-banner" id="internshipBanner">
+  <div class="ib-inner">
+    <span class="ib-badge">🚀 NEW</span>
+    <p><strong>ELEVHER Internship Program 2025</strong> — Apply now for 6-month paid returnship roles at top companies. <a href="#contact">Learn More →</a></p>
+    <button class="ib-close" onclick="document.getElementById('internshipBanner').style.display='none'">×</button>
+  </div>
+</div>
+
+<!-- ░░░ NAVBAR ░░░ -->
+<nav id="navbar">
+  <div class="nav-container">
+    <a href="#home" class="logo logo-large">ELEVHER <span>AI</span></a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#dashboard">Dashboard</a></li>
+      <li><a href="#mentor">Personal Mentor</a></li>
+      <li><a href="#testimonials">Stories</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#" onclick="showLogin()" class="btn-nav-login">Login</a>
+      <a href="#dashboard" class="btn-nav">Launch Dashboard</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-mobile" id="navMobile">
+    <a href="#features">Features</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#mentor">Personal Mentor</a>
+    <a href="#testimonials">Stories</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ░░░ HERO ░░░ -->
+<section id="home" class="hero">
+  <div class="hero-bg">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+  <div class="hero-container">
+    <div class="hero-badge reveal">✦ AI-Powered Career Platform for Individuals</div>
+    <h1 class="hero-title reveal">
+      Rebuilding Careers.<br>
+      <span class="gradient-text">Restoring Confidence.</span>
+    </h1>
+    <p class="hero-sub reveal">
+      Took a career break for pregnancy, family, or personal struggles?<br>
+      ELEVHER AI builds your personalized comeback roadmap — powered by AI, built for <em>you</em>.
+    </p>
+    <div class="hero-actions reveal">
+      <a href="#dashboard" class="btn-primary">
+        <span>Start Your Comeback</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#features" class="btn-ghost">See How It Works</a>
+    </div>
+    <div class="hero-stats reveal">
+      <div class="stat">
+        <strong class="counter" data-target="12400">0</strong><span>+</span>
+        <p>Individuals Helped</p>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <strong class="counter" data-target="94">0</strong><span>%</span>
+        <p>Job Placement Rate</p>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <strong class="counter" data-target="340">0</strong><span>+</span>
+        <p>Partner Companies</p>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual reveal">
+    <div class="hero-card glass-card floating">
+      <div class="hc-head">
+        <div class="avatar-ring"><div class="avatar">S</div></div>
+        <div>
+          <strong>Shreya M.</strong>
+          <small>3-year career break</small>
+        </div>
+        <div class="badge-green">Active</div>
+      </div>
+      <div class="hc-progress">
+        <span>Career Readiness</span>
+        <span class="prog-val">78%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:78%;background:linear-gradient(90deg,#b78af7,#7c3aed)"></div></div>
+      <div class="hc-tags">
+        <span class="tag">React</span><span class="tag">Leadership</span><span class="tag">UX</span>
+      </div>
+    </div>
+    <div class="hero-card2 glass-card floating" style="animation-delay:0.5s">
+      <div class="sparkle">✦</div>
+      <p class="ai-text">"Your roadmap is ready. Week 1 starts with rebuilding your LinkedIn and refreshing your React skills."</p>
+      <small>— ELEVHER AI Coach</small>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ PROBLEM STATEMENT ░░░ -->
+<section class="problem" id="problem">
+  <div class="container">
+    <div class="section-tag reveal">The Problem</div>
+    <h2 class="section-title reveal">Individuals Deserve a <span class="gradient-text">Second Chance</span></h2>
+    <p class="section-sub reveal">Millions of talented individuals leave their careers due to life events — and face immense barriers returning. The professional world rarely helps them back in.</p>
+    <div class="problem-grid">
+      <div class="problem-card reveal">
+        <div class="prob-icon">💔</div>
+        <h3>The Skill Gap</h3>
+        <p>70% of individuals feel their skills are "outdated" after a break, even when they're not.</p>
+      </div>
+      <div class="problem-card reveal">
+        <div class="prob-icon">📋</div>
+        <h3>ATS Rejection</h3>
+        <p>ATS systems reject career-break resumes 3x more than traditional ones.</p>
+      </div>
+      <div class="problem-card reveal">
+        <div class="prob-icon">🗺️</div>
+        <h3>No Clear Path</h3>
+        <p>Individuals don't know where to start, what to upskill, or who to connect with.</p>
+      </div>
+      <div class="problem-card reveal">
+        <div class="prob-icon">⏱️</div>
+        <h3>Wasted Potential</h3>
+        <p>$650B in economic potential is lost annually due to individuals not returning to careers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ FEATURES ░░░ -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-tag reveal">What We Offer</div>
+    <h2 class="section-title reveal">Your AI-Powered <span class="gradient-text">Comeback Kit</span></h2>
+    <p class="section-sub reveal">Six intelligent tools designed to bring you from hesitation to hired — at your own pace.</p>
+    <div class="features-grid">
+
+      <div class="feat-card feat-highlight reveal">
+        <div class="feat-highlight-badge">⭐ Most Popular</div>
+        <div class="feat-icon" style="background:linear-gradient(135deg,#e9d8fd,#d6bcfa)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7c3aed" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </div>
+        <h3>AI Skill Gap Analyzer</h3>
+        <p>Upload your profile and let our AI identify exactly what skills you need to land your next role in today's market.</p>
+        <div class="feat-tags"><span>NLP</span><span>Market Data</span></div>
+      </div>
+
+      <div class="feat-card feat-highlight reveal">
+        <div class="feat-highlight-badge">🔥 Trending</div>
+        <div class="feat-icon" style="background:linear-gradient(135deg,#fde8d8,#fbc4a0)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2"><path d="M3 3h18v18H3zM3 9h18M9 21V9"/></svg>
+        </div>
+        <h3>AI Career Roadmap</h3>
+        <p>Get a week-by-week personalized plan with learning resources, milestones, and accountability checkpoints.</p>
+        <div class="feat-tags"><span>Personalized</span><span>Adaptive</span></div>
+      </div>
+
+      <div class="feat-card feat-highlight reveal">
+        <div class="feat-highlight-badge">✦ AI Powered</div>
+        <div class="feat-icon" style="background:linear-gradient(135deg,#d1fae5,#a7f3d0)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#065f46" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <h3>Resume Analyzer</h3>
+        <p>AI-powered ATS scoring, gap analysis, and real-time suggestions to transform your resume for career-break narratives.</p>
+        <div class="feat-tags"><span>ATS Score</span><span>AI Rewrite</span></div>
+      </div>
+
+      <div class="feat-card feat-highlight reveal">
+        <div class="feat-highlight-badge">💜 Top Rated</div>
+        <div class="feat-icon" style="background:linear-gradient(135deg,#dbeafe,#bfdbfe)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        </div>
+        <h3>Confidence Tracker</h3>
+        <p>Daily micro-exercises and mood tracking that rebuild your professional self-worth through small, celebrated wins.</p>
+        <div class="feat-tags"><span>Psychology</span><span>Daily Check-in</span></div>
+      </div>
+
+      <div class="feat-card feat-highlight reveal">
+        <div class="feat-highlight-badge">📊 Real-Time</div>
+        <div class="feat-icon" style="background:linear-gradient(135deg,#fef9c3,#fef08a)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 12 17 16 21"/></svg>
+        </div>
+        <h3>Job Readiness Dashboard</h3>
+        <p>A live, personalized dashboard tracking your skills, goals, interview prep, and applications in one view.</p>
+        <div class="feat-tags"><span>Analytics</span><span>Real-time</span></div>
+      </div>
+
+      <div class="feat-card feat-highlight reveal">
+        <div class="feat-highlight-badge">🤖 24/7 Live</div>
+        <div class="feat-icon" style="background:linear-gradient(135deg,#fce7f3,#fbcfe8)">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#9d174d" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </div>
+        <h3>AI Career Coach</h3>
+        <p>Chat with your always-on AI career coach — get answers, motivation, and guidance 24/7, no scheduling needed.</p>
+        <div class="feat-tags"><span>24/7 Support</span><span>GPT-Powered</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ AI WORKFLOW ░░░ -->
+<section class="workflow" id="workflow">
+  <div class="container">
+    <div class="section-tag reveal">How It Works</div>
+    <h2 class="section-title reveal">Your <span class="gradient-text">Comeback Journey</span> in 4 Steps</h2>
+    <div class="workflow-steps">
+      <div class="wf-step reveal">
+        <div class="wf-num">01</div>
+        <div class="wf-content">
+          <h3>Share Your Story</h3>
+          <p>Tell us about your career background, your break, and your goals. No judgment — just data for your AI.</p>
+        </div>
+      </div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-step reveal">
+        <div class="wf-num">02</div>
+        <div class="wf-content">
+          <h3>AI Analysis</h3>
+          <p>Our AI maps your skills to market demand and identifies gaps, strengths, and opportunities.</p>
+        </div>
+      </div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-step reveal">
+        <div class="wf-num">03</div>
+        <div class="wf-content">
+          <h3>Get Your Roadmap</h3>
+          <p>Receive a personalized week-by-week plan with curated resources, resume tips, and confidence exercises.</p>
+        </div>
+      </div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-step reveal">
+        <div class="wf-num">04</div>
+        <div class="wf-content">
+          <h3>Track & Launch</h3>
+          <p>Follow your progress, celebrate milestones, and land interviews with AI-powered application support.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ DASHBOARD PROTOTYPE ░░░ -->
+<section class="dashboard-section" id="dashboard">
+  <div class="container">
+    <div class="section-tag reveal">Live Dashboard Preview</div>
+    <h2 class="section-title reveal">Your <span class="gradient-text">Command Center</span></h2>
+    <p class="section-sub reveal">Everything you need to track, improve, and celebrate your comeback — in one beautiful view.</p>
+
+    <div class="dashboard-wrapper">
+      <aside class="db-sidebar glass-card">
+        <div class="db-profile">
+          <div class="db-avatar">S</div>
+          <div>
+            <strong>Shreya Mehta</strong>
+            <small>UX Designer → Comeback</small>
+          </div>
+        </div>
+        <nav class="db-nav">
+          <a href="#" class="db-link active">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Overview
+          </a>
+          <a href="#roadmap" class="db-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+            Roadmap
+          </a>
+          <a href="#resume" class="db-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg>
+            Resume
+          </a>
+          <a href="#confidence" class="db-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            Confidence
+          </a>
+          <a href="#" class="db-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            Weekly Goals
+          </a>
+        </nav>
+        <div class="db-ai-pill">
+          <span>🤖 AI Coach Online</span>
+          <div class="pulse-dot"></div>
+        </div>
+      </aside>
+
+      <main class="db-main">
+        <div class="db-score-row">
+          <div class="score-card glass-card reveal">
+            <div class="score-label">Career Readiness</div>
+            <div class="score-ring" data-pct="78" style="--clr:#7c3aed">
+              <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="none" stroke="#ede9fe" stroke-width="8"/><circle class="ring-fill" cx="40" cy="40" r="32" fill="none" stroke="#7c3aed" stroke-width="8" stroke-dasharray="201" stroke-dashoffset="201" stroke-linecap="round" transform="rotate(-90 40 40)"/></svg>
+              <span class="ring-num" data-target="78">0</span><small>%</small>
+            </div>
+            <div class="score-trend up">↑ +12 this week</div>
+          </div>
+          <div class="score-card glass-card reveal">
+            <div class="score-label">Confidence Score</div>
+            <div class="score-ring" data-pct="65">
+              <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="none" stroke="#fce7f3" stroke-width="8"/><circle class="ring-fill" cx="40" cy="40" r="32" fill="none" stroke="#ec4899" stroke-width="8" stroke-dasharray="201" stroke-dashoffset="201" stroke-linecap="round" transform="rotate(-90 40 40)"/></svg>
+              <span class="ring-num" data-target="65">0</span><small>%</small>
+            </div>
+            <div class="score-trend up">↑ +8 this week</div>
+          </div>
+          <div class="score-card glass-card reveal">
+            <div class="score-label">ATS Resume Score</div>
+            <div class="score-ring" data-pct="82">
+              <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="none" stroke="#d1fae5" stroke-width="8"/><circle class="ring-fill" cx="40" cy="40" r="32" fill="none" stroke="#10b981" stroke-width="8" stroke-dasharray="201" stroke-dashoffset="201" stroke-linecap="round" transform="rotate(-90 40 40)"/></svg>
+              <span class="ring-num" data-target="82">0</span><small>%</small>
+            </div>
+            <div class="score-trend up">↑ +20 after edit</div>
+          </div>
+          <div class="score-card glass-card reveal">
+            <div class="score-label">Interview Readiness</div>
+            <div class="score-ring" data-pct="55">
+              <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32" fill="none" stroke="#fef9c3" stroke-width="8"/><circle class="ring-fill" cx="40" cy="40" r="32" fill="none" stroke="#f59e0b" stroke-width="8" stroke-dasharray="201" stroke-dashoffset="201" stroke-linecap="round" transform="rotate(-90 40 40)"/></svg>
+              <span class="ring-num" data-target="55">0</span><small>%</small>
+            </div>
+            <div class="score-trend neutral">→ On track</div>
+          </div>
+        </div>
+
+        <div class="db-row-2">
+          <div class="db-skills glass-card reveal">
+            <h3>Skill Progress</h3>
+            <div class="skill-list">
+              <div class="skill-item">
+                <div class="skill-meta"><span>UX/UI Design</span><span>88%</span></div>
+                <div class="progress-bar"><div class="progress-fill" data-width="88" style="background:linear-gradient(90deg,#b78af7,#7c3aed)"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-meta"><span>Figma</span><span>75%</span></div>
+                <div class="progress-bar"><div class="progress-fill" data-width="75" style="background:linear-gradient(90deg,#f9a8d4,#ec4899)"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-meta"><span>User Research</span><span>62%</span></div>
+                <div class="progress-bar"><div class="progress-fill" data-width="62" style="background:linear-gradient(90deg,#6ee7b7,#10b981)"></div></div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-meta"><span>Design Systems</span><span>45%</span></div>
+                <div class="progress-bar"><div class="progress-fill" data-width="45" style="background:linear-gradient(90deg,#fcd34d,#f59e0b)"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="db-upcoming glass-card reveal">
+            <h3>This Week's Tasks</h3>
+            <div class="task-list">
+              <div class="task done"><span class="task-check">✓</span><div><p>Complete UX case study</p><small>Due: Mon</small></div></div>
+              <div class="task done"><span class="task-check">✓</span><div><p>Update LinkedIn headline</p><small>Due: Tue</small></div></div>
+              <div class="task active"><span class="task-check pend">◐</span><div><p>Mock interview practice</p><small>Due: Thu</small></div></div>
+              <div class="task"><span class="task-check todo">○</span><div><p>Apply to 3 target roles</p><small>Due: Fri</small></div></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ ROADMAP ░░░ -->
+<section class="roadmap-section" id="roadmap">
+  <div class="container">
+    <div class="section-tag reveal">AI Roadmap</div>
+    <h2 class="section-title reveal">Your <span class="gradient-text">Personalized Plan</span></h2>
+    <p class="section-sub reveal">A week-by-week comeback roadmap tailored to your skills, goals, and timeline.</p>
+
+    <div class="roadmap-timeline">
+      <div class="rm-week reveal">
+        <div class="rm-badge" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">Week 1</div>
+        <div class="rm-cards">
+          <div class="rm-card glass-card">
+            <div class="rm-icon">🌐</div>
+            <div>
+              <strong>HTML & CSS Refresher</strong>
+              <p>Catch up on modern HTML5/CSS3 + Flexbox/Grid fundamentals</p>
+              <div class="rm-time">⏱ 6 hrs</div>
+            </div>
+          </div>
+          <div class="rm-card glass-card">
+            <div class="rm-icon">📄</div>
+            <div>
+              <strong>Resume Overhaul</strong>
+              <p>Reframe your career break positively with AI-generated bullet points</p>
+              <div class="rm-time">⏱ 3 hrs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rm-week reveal">
+        <div class="rm-badge" style="background:linear-gradient(135deg,#ec4899,#f43f5e)">Week 2</div>
+        <div class="rm-cards">
+          <div class="rm-card glass-card">
+            <div class="rm-icon">⚡</div>
+            <div>
+              <strong>JavaScript Essentials</strong>
+              <p>ES6+ syntax, async/await, and modern DOM manipulation</p>
+              <div class="rm-time">⏱ 8 hrs</div>
+            </div>
+          </div>
+          <div class="rm-card glass-card">
+            <div class="rm-icon">🔗</div>
+            <div>
+              <strong>LinkedIn Optimization</strong>
+              <p>AI-optimized headline, summary, and connection strategy</p>
+              <div class="rm-time">⏱ 2 hrs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rm-week reveal">
+        <div class="rm-badge" style="background:linear-gradient(135deg,#10b981,#059669)">Week 3</div>
+        <div class="rm-cards">
+          <div class="rm-card glass-card">
+            <div class="rm-icon">🏗️</div>
+            <div>
+              <strong>Build 2 Portfolio Projects</strong>
+              <p>AI-suggested projects tailored to your target role's requirements</p>
+              <div class="rm-time">⏱ 12 hrs</div>
+            </div>
+          </div>
+          <div class="rm-card glass-card">
+            <div class="rm-icon">🎤</div>
+            <div>
+              <strong>Mock Interviews</strong>
+              <p>AI-generated Q&A practice + real feedback on your answers</p>
+              <div class="rm-time">⏱ 4 hrs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rm-week reveal">
+        <div class="rm-badge" style="background:linear-gradient(135deg,#f59e0b,#d97706)">Week 4</div>
+        <div class="rm-cards">
+          <div class="rm-card glass-card">
+            <div class="rm-icon">📬</div>
+            <div>
+              <strong>Apply to 10 Target Roles</strong>
+              <p>Personalized cover letters and application tracking with AI assist</p>
+              <div class="rm-time">⏱ 5 hrs</div>
+            </div>
+          </div>
+          <div class="rm-card glass-card">
+            <div class="rm-icon">🌟</div>
+            <div>
+              <strong>Network & Referrals</strong>
+              <p>Warm outreach templates to reconnect with your professional network</p>
+              <div class="rm-time">⏱ 3 hrs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ RESUME ANALYZER ░░░ -->
+<section class="resume-section" id="resume">
+  <div class="container">
+    <div class="section-tag reveal">AI Resume Tool</div>
+    <h2 class="section-title reveal">Resume <span class="gradient-text">Analyzer</span></h2>
+    <p class="section-sub reveal">Upload your resume and our AI will score it, fix gaps, and tailor it for career-break narratives.</p>
+
+    <div class="resume-wrapper">
+      <div class="resume-upload glass-card reveal">
+        <div class="upload-zone" id="uploadZone">
+          <div class="upload-icon">📤</div>
+          <p><strong>Drop your resume here</strong><br><small>PDF or DOCX — Max 5MB</small></p>
+          <button class="btn-primary sm" onclick="simulateUpload()">Browse Files</button>
+        </div>
+        <div class="upload-progress" id="uploadProgress" style="display:none">
+          <div class="up-file">
+            <span>📄 resume_shreya.pdf</span>
+            <div class="up-bar"><div class="up-fill" id="upFill"></div></div>
+          </div>
+          <p class="up-status" id="upStatus">Analyzing with AI...</p>
+        </div>
+      </div>
+
+      <div class="resume-results glass-card reveal" id="resumeResults">
+        <h3>AI Analysis Results</h3>
+        <div class="ats-score">
+          <div class="ats-ring">
+            <svg viewBox="0 0 80 80" width="80" height="80"><circle cx="40" cy="40" r="32" fill="none" stroke="#ede9fe" stroke-width="8"/><circle cx="40" cy="40" r="32" fill="none" stroke="#7c3aed" stroke-width="8" stroke-dasharray="201" stroke-dashoffset="51" stroke-linecap="round" transform="rotate(-90 40 40)"/></svg>
+            <span>82</span>
+          </div>
+          <div>
+            <strong>ATS Compatibility Score</strong>
+            <p>Good score! A few tweaks will push it to 90+</p>
+          </div>
+        </div>
+        <div class="resume-suggestions">
+          <div class="sugg good"><span>✓</span><p>Strong action verbs used throughout</p></div>
+          <div class="sugg good"><span>✓</span><p>Quantified achievements in 4 roles</p></div>
+          <div class="sugg warn"><span>⚠</span><p>Career gap explanation needed in summary section</p></div>
+          <div class="sugg warn"><span>⚠</span><p>Add 3 missing keywords: "UX Strategy", "Design Systems", "Agile"</p></div>
+          <div class="sugg bad"><span>✗</span><p>Contact section missing LinkedIn profile URL</p></div>
+        </div>
+        <button class="btn-primary sm" style="margin-top:16px">✦ AI Fix Resume</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ CONFIDENCE TRACKER ░░░ -->
+<section class="confidence-section" id="confidence">
+  <div class="container">
+    <div class="section-tag reveal">Confidence Tracker</div>
+    <h2 class="section-title reveal">You're <span class="gradient-text">Stronger Than You Think</span></h2>
+    <p class="section-sub reveal">Daily exercises, weekly check-ins, and AI-powered encouragement to rebuild your professional identity.</p>
+
+    <div class="conf-grid">
+      <div class="conf-meter glass-card reveal">
+        <h3>Confidence Dimensions</h3>
+        <div class="conf-bars">
+          <div class="conf-bar-item">
+            <div class="conf-label"><span>Self-Belief</span><span>72%</span></div>
+            <div class="progress-bar lg"><div class="progress-fill" data-width="72" style="background:linear-gradient(90deg,#b78af7,#7c3aed)"></div></div>
+          </div>
+          <div class="conf-bar-item">
+            <div class="conf-label"><span>Communication</span><span>65%</span></div>
+            <div class="progress-bar lg"><div class="progress-fill" data-width="65" style="background:linear-gradient(90deg,#f9a8d4,#ec4899)"></div></div>
+          </div>
+          <div class="conf-bar-item">
+            <div class="conf-label"><span>Technical Skills</span><span>78%</span></div>
+            <div class="progress-bar lg"><div class="progress-fill" data-width="78" style="background:linear-gradient(90deg,#6ee7b7,#10b981)"></div></div>
+          </div>
+          <div class="conf-bar-item">
+            <div class="conf-label"><span>Interview Readiness</span><span>55%</span></div>
+            <div class="progress-bar lg"><div class="progress-fill" data-width="55" style="background:linear-gradient(90deg,#fcd34d,#f59e0b)"></div></div>
+          </div>
+          <div class="conf-bar-item">
+            <div class="conf-label"><span>Networking Comfort</span><span>60%</span></div>
+            <div class="progress-bar lg"><div class="progress-fill" data-width="60" style="background:linear-gradient(90deg,#93c5fd,#3b82f6)"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="conf-daily glass-card reveal">
+        <h3>Today's Confidence Boost</h3>
+        <div class="daily-quote">
+          <div class="dq-icon">✦</div>
+          <p>"Your career break was not a pause on your potential — it was a chapter in your story. The best chapters are ahead."</p>
+          <small>— ELEVHER AI Coach</small>
+        </div>
+        <h4 style="margin-top:20px;font-size:0.9rem;color:var(--muted)">Daily Micro-Exercises</h4>
+        <div class="micro-tasks">
+          <div class="micro done">
+            <span class="micro-check">✓</span>
+            <p>Write 3 things you're proud of professionally</p>
+          </div>
+          <div class="micro done">
+            <span class="micro-check">✓</span>
+            <p>Send 1 warm message to a former colleague</p>
+          </div>
+          <div class="micro active">
+            <span class="micro-check pend">◐</span>
+            <p>Practice your 60-second elevator pitch</p>
+          </div>
+        </div>
+        <div class="streak-badge">🔥 5-Day Streak! Keep going!</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ PERSONAL MENTOR ░░░ -->
+<section class="mentor-section" id="mentor">
+  <div class="container">
+    <div class="section-tag reveal">Personal Mentor</div>
+    <h2 class="section-title reveal">Your <span class="gradient-text">Dedicated Human Mentor</span></h2>
+    <p class="section-sub reveal">Pair with an experienced industry professional who has walked the same path. Real guidance, real empathy, real results.</p>
+
+    <div class="mentor-grid">
+      <div class="mentor-card glass-card reveal">
+        <div class="mentor-availability">✅ Available Now</div>
+        <div class="mentor-avatar-wrap">
+          <div class="mentor-avatar" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">R</div>
+          <div class="mentor-badge">⭐ 4.9</div>
+        </div>
+        <h3>Ritu Sharma</h3>
+        <p class="mentor-title">Senior Product Manager · Ex-Amazon</p>
+        <div class="mentor-tags">
+          <span>Product</span><span>Strategy</span><span>Returnship</span>
+        </div>
+        <p class="mentor-bio">Took a 3-year break for caregiving. Now leads PM teams at 500+ companies. Specializes in helping professionals re-enter the tech industry.</p>
+        <div class="mentor-stats">
+          <div><strong>48</strong><small>Mentees</small></div>
+          <div><strong>92%</strong><small>Placement Rate</small></div>
+          <div><strong>3yr</strong><small>Break taken</small></div>
+        </div>
+        <button class="btn-primary sm w-full">Book Free Session →</button>
+      </div>
+
+      <div class="mentor-card glass-card reveal featured-mentor">
+        <div class="feat-ribbon">Top Mentor</div>
+        <div class="mentor-availability">✅ Available Now</div>
+        <div class="mentor-avatar-wrap">
+          <div class="mentor-avatar" style="background:linear-gradient(135deg,#ec4899,#f43f5e)">A</div>
+          <div class="mentor-badge">⭐ 5.0</div>
+        </div>
+        <h3>Arjun Mehta</h3>
+        <p class="mentor-title">Engineering Lead · Ex-Google</p>
+        <div class="mentor-tags">
+          <span>Engineering</span><span>Leadership</span><span>Career Switch</span>
+        </div>
+        <p class="mentor-bio">Returned after a 2-year gap. Understands the challenges individuals face re-entering tech and has helped 60+ professionals land top engineering roles.</p>
+        <div class="mentor-stats">
+          <div><strong>63</strong><small>Mentees</small></div>
+          <div><strong>97%</strong><small>Placement Rate</small></div>
+          <div><strong>2yr</strong><small>Break taken</small></div>
+        </div>
+        <button class="btn-primary sm w-full">Book Free Session →</button>
+      </div>
+
+      <div class="mentor-card glass-card reveal">
+        <div class="mentor-availability">🕐 Next: Tomorrow</div>
+        <div class="mentor-avatar-wrap">
+          <div class="mentor-avatar" style="background:linear-gradient(135deg,#10b981,#059669)">N</div>
+          <div class="mentor-badge">⭐ 4.8</div>
+        </div>
+        <h3>Neha Joshi</h3>
+        <p class="mentor-title">UX Design Director · Ex-Flipkart</p>
+        <div class="mentor-tags">
+          <span>UX/UI</span><span>Design</span><span>Portfolio</span>
+        </div>
+        <p class="mentor-bio">4-year career break survivor. Rebuilt from scratch and now leads design teams. Helps creatives rebuild their portfolio and confidence from day one.</p>
+        <div class="mentor-stats">
+          <div><strong>35</strong><small>Mentees</small></div>
+          <div><strong>88%</strong><small>Placement Rate</small></div>
+          <div><strong>4yr</strong><small>Break taken</small></div>
+        </div>
+        <button class="btn-primary sm w-full">Book Free Session →</button>
+      </div>
+    </div>
+
+    <div class="mentor-cta-bar reveal">
+      <div class="mentor-cta-text">
+        <h3>Can't find your ideal mentor?</h3>
+        <p>Our AI matches you with the perfect mentor based on your industry, break duration, and goals.</p>
+      </div>
+      <button class="btn-primary">✦ Get AI Mentor Match</button>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ TESTIMONIALS ░░░ -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="section-tag reveal">Real Stories</div>
+    <h2 class="section-title reveal">Individuals Who <span class="gradient-text">Came Back</span></h2>
+    <div class="testi-grid">
+      <div class="testi-card glass-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p>"After a 4-year break for my twins, I had zero confidence to apply anywhere. ELEVHER AI gave me a plan, rebuilt my resume, and I landed a Senior PM role in 8 weeks."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#7c3aed">P</div>
+          <div>
+            <strong>Priya Sharma</strong>
+            <small>Senior Product Manager, Flipkart</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card glass-card reveal featured">
+        <div class="feat-ribbon">Featured</div>
+        <div class="testi-stars">★★★★★</div>
+        <p>"The confidence tracker alone was worth it. I'd forgotten how capable I was. The AI coach reminded me every single day until I believed it myself."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#ec4899">A</div>
+          <div>
+            <strong>Anjali Krishnan</strong>
+            <small>UX Lead, Swiggy</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card glass-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p>"I took 2 years off for my mother's illness. The roadmap tool showed me exactly what to learn and when. It felt like having a career counselor on call 24/7."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#10b981">R</div>
+          <div>
+            <strong>Rahila Naqvi</strong>
+            <small>Data Analyst, Razorpay</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Men's Reviews -->
+      <div class="testi-card glass-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p>"I stepped away from my software role for 18 months to support my family through health challenges. ELEVHER AI helped me bridge the skill gap and I got back into a senior dev role within 10 weeks."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#3b82f6">V</div>
+          <div>
+            <strong>Vikram Nair</strong>
+            <small>Senior Software Engineer, Zepto</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card glass-card reveal featured">
+        <div class="feat-ribbon">Men's Story</div>
+        <div class="testi-stars">★★★★★</div>
+        <p>"As a man who took a paternity break and then dealt with mental health recovery, I didn't know platforms like this existed for everyone. The AI mentor match was life-changing."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#f59e0b">K</div>
+          <div>
+            <strong>Karan Bhatia</strong>
+            <small>Product Lead, Meesho</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card glass-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Took 3 years off to care for my aging parents. Everyone told me my career was over. ELEVHER AI proved them wrong — I landed a data science role in 6 weeks with their personalized roadmap."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#8b5cf6">S</div>
+          <div>
+            <strong>Sanjay Kulkarni</strong>
+            <small>Data Scientist, PhonePe</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ CTA ░░░ -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <div class="cta-box glass-card reveal">
+      <div class="cta-orbs">
+        <div class="orb orb1" style="width:200px;height:200px;top:-50px;right:-50px"></div>
+        <div class="orb orb2" style="width:150px;height:150px;bottom:-30px;left:10px"></div>
+      </div>
+      <div class="cta-content">
+        <div class="section-tag" style="justify-content:center">Start Today — It's Free</div>
+        <h2 class="section-title" style="text-align:center">Your <span class="gradient-text">Comeback Starts Now</span></h2>
+        <p style="text-align:center;color:var(--muted);max-width:500px;margin:0 auto 32px">
+          Join 12,400+ individuals who are writing their next chapter. No cost, no judgment — just AI-powered support, built for you.
+        </p>
+        <div class="cta-form">
+          <input type="email" placeholder="Enter your email address..." class="cta-input" />
+          <button class="btn-primary">Get Early Access</button>
+        </div>
+        <p class="cta-note">✦ Free forever plan · No credit card · Cancel anytime</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ░░░ FOOTER ░░░ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo logo-large" style="font-size:1.8rem;color:#fff">ELEVHER <span style="color:var(--purple-lt)">AI</span></div>
+        <p>Rebuilding Careers.<br>Restoring Confidence.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Twitter">𝕏</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="Instagram">◎</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <a href="#">Features</a>
+        <a href="#">Dashboard</a>
+        <a href="#">AI Roadmap</a>
+        <a href="#">Resume Tool</a>
+        <a href="#">Personal Mentor</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Blog</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#">Help Center</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 ELEVHER AI · Built with ♥ for every individual who never stopped growing.</p>
+      <p>Hackathon Prototype — All features simulated for demo purposes.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ░░░ FLOATING AI CHAT BUTTON ░░░ -->
+<button class="fab-chat" id="fabChat" title="AI Coach">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+</button>
+
+<!-- ░░░ AI CHAT WIDGET ░░░ -->
+<div class="chat-widget glass-card" id="chatWidget">
+  <div class="chat-head">
+    <div class="chat-avatar">E</div>
+    <div>
+      <strong>ELEVHER AI Coach</strong>
+      <small class="online">● Online</small>
+    </div>
+    <button class="chat-close" id="chatClose">×</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="chat-msg bot">Hi! I'm your AI Career Coach. What are you working on today? 🌸</div>
+  </div>
+  <div class="chat-input-row">
+    <input type="text" id="chatInput" placeholder="Ask me anything..." />
+    <button id="chatSend">→</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
